@@ -1,0 +1,19 @@
+header{
+    justify-content: center;
+}
+
+.card {
+    display: flex;
+    height: 400px;
+    width: 250px;
+    border: 1px solid white;
+    border-radius: 10px;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 10px;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project details</title>
+    <link rel="stylesheet" href="assets/style/root.css">
+    <link rel="stylesheet" href="assets/style/projectDetails.css">
+</head>
+<body>
+    <header>
+        <a href="inProgress.html" class='backBtn'>&lt;</a>
+        <h1>In Progress</h1>
+        <button class='signInBtn'>Sign In</button>
+    </header>
+    <main>
+        <nav>
+            <button class='infoBtn active' id="infoBtn">Info</button>
+            <button class='functionsBtn' id="functionsBtn">Functions</button>
+        </nav>
+        <div class='info' id="info">
+            <h2 id='projectName'></h2>
+            <p><strong>Linguagens utilizadas:</strong> <span id='projectLanguages'></span></p>
+            <p><strong>Link para GitHub:</strong> <a href='#' id='projectGitHubLink' target='_blank'></a></p>
+            <p><strong>Prazo estimado:</strong> <span id='projectExpectedDate'></span></p>
+            <p><strong>Descrição do projeto:</strong></p>
+            <p id='projectDescription'></p>
+        </div>
+        <div class='functions hidden' id="functions">
+            <h2>Funções do projeto: </h2>
+            <ul id='projectFunctionList'></ul>
+        </div>
+    </main>
+    <script src="assets/script/Project.js"></script>
+    <script src="assets/script/projectDetails.js"></script>
+</body>
+</html>

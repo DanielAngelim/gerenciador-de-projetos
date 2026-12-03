@@ -39,8 +39,9 @@ function submitNewProject(event) {
     const expectedDate = document.querySelector('#projectExpectedDate').value;
     const description = document.querySelector('#projectDescription').value;
     const functionList = document.querySelector('#projectFunctionList').value.split(',').map(func => func.trim());
-    const project = new Project(name, languages, gitHubLink, description, expectedDate, functionList);
+    const project = new Project({name, languages, gitHubLink, description, expectedDate, functionList});
     addProject(event, project);
+    console.log(project);
 }
 // Add a new project card to the main section
 function addProject(event, project) {
@@ -71,6 +72,9 @@ function addProject(event, project) {
     const percentage = document.createElement('p');
     percentage.textContent = `${project.calculateProgress().toFixed(1)}%`;
     percentageDiv.appendChild(percentage);
+    card.addEventListener('click', () => {
+        window.location.href = `projectDetails.html?id=${project.id}`;
+    });
 
     document.querySelector('main').appendChild(card);
     closeForm(event);
@@ -83,45 +87,6 @@ function closeForm(event) {
     const shadow = document.querySelector('.shadow');
     shadow.style.display = 'none';
     form.reset();
-}
-
-// Define the Project class to represent a project
-class Project {
-    constructor(name, languages, gitHubLink, description, expectedDate, functionList) {
-        this.name = name;
-        this.languages = languages;
-        this.gitHubLink = gitHubLink;
-        this.description = description;
-        this.expectedDate = expectedDate;
-        this.functionList = functionList;
-        this.startDate = new Date();
-        this.status = 'In Progress';
-        this.completedFunctions = [];
-    }
-
-    markFunctionAsCompleted(func) {
-        if (this.functionList.includes(func) && !this.completedFunctions.includes(func)) {
-            this.completedFunctions.push(func);
-        }
-    }
-
-    calculateProgress() {
-        if (this.functionList.length === 0) return 0;
-        return (this.completedFunctions.length / this.functionList.length) * 100;
-    }
-
-    calculateDaysRemaining() {
-        const expected = new Date(this.expectedDate);
-        const today = new Date();
-        const timeDiff = expected - today;
-        return Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
-    }
-
-    calculateDaysElapsed() {
-        const today = new Date();
-        const timeDiff = today - this.startDate;
-        return Math.floor(timeDiff / (1000 * 60 * 60 * 24));
-    }
 }
 
 const addProjectBtn = document.querySelector('#addProjectBtn');

@@ -17,6 +17,12 @@ class Project {
         }
     }
 
+    markFunctionAsPendent(func){
+        if (this.completedFunctions.includes(func)){
+            this.completedFunctions.pop(func);
+        }
+    }
+
     calculateProgress() {
         if (this.functionList.length === 0) return 0;
         return (this.completedFunctions.length / this.functionList.length) * 100;

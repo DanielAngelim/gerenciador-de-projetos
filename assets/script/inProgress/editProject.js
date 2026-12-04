@@ -1,0 +1,72 @@
+function editSectionToggle(secao) {
+    const editInfoBtn = document.querySelector("#editInfoBtn");
+    const editFunctionsBtn = document.querySelector("#editFunctionsBtn");
+    const editInfoSec = document.querySelector("#editInfo");
+    const editFunctionsSec = document.querySelector("#editFunctions");
+
+    const emInfo = secao === 'info';
+    editInfoSec.classList.toggle('hidden', !emInfo);
+    editFunctionsSec.classList.toggle('hidden', emInfo);
+    editInfoBtn.classList.toggle('active', emInfo);
+    editFunctionsBtn.classList.toggle('active', !emInfo);
+}
+
+function openEditSection() {
+    const editForm = document.querySelector('.editProjectForm');
+    const shadow = document.querySelector('.shadow ');
+    editForm.style.display = 'flex';
+    shadow.style.display = 'block';
+
+    uploadInfo(project);
+}
+
+function uploadInfo(project) {
+    const projectName = document.querySelector('#projectNameInput');
+    const languages = document.querySelector('#projectLanguagesInput');
+    const link = document.querySelector('#projectGitHubLinkInput');
+    const date = document.querySelector('#projectExpectedDateInput');
+    const description = document.querySelector('#projectDescriptionInput');
+
+    projectName.value = project.name;
+    languages.value = project.languages;
+    link.value = project.gitHubLink;
+    date.value = project.expectedDate;
+    description.value = project.description;
+}
+
+function closeEditForm(event) {
+    event.preventDefault();
+    const editForm = document.querySelector('.editProjectForm');
+    const shadow = document.querySelector('.shadow ');
+    editForm.style.display = 'none';
+    shadow.style.display = 'none';
+}
+
+function saveInfo(event) {
+    event.preventDefault();
+    const projectName = document.querySelector('#projectNameInput').value;
+    const languages = document.querySelector('#projectLanguagesInput').value;
+    const link = document.querySelector('#projectGitHubLinkInput').value;
+    const date = document.querySelector('#projectExpectedDateInput').value;
+    const description = document.querySelector('#projectDescriptionInput').value;
+
+    project.name = projectName;
+    project.languages = languages;
+    project.gitHubLink = link;
+    project.expectedDate = date;
+    project.description = description;
+    closeEditForm(event);
+    addInfo(project, false);
+}
+
+const editBtn = document.querySelector('.editBtn');
+const editInfoBtn = document.querySelector("#editInfoBtn");
+const editFunctionsBtn = document.querySelector("#editFunctionsBtn");
+const closeBtn = document.querySelector('.closeBtn');
+const saveBtn = document.querySelector('#saveBtn');
+
+editBtn.addEventListener('click', openEditSection);
+editInfoBtn.addEventListener('click', () => editSectionToggle('info'));
+editFunctionsBtn.addEventListener('click', () => editSectionToggle('functions'));
+closeBtn.addEventListener('click', (e) => closeEditForm(e));
+saveBtn.addEventListener('click', (e) => saveInfo(e));

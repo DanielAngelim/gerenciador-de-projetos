@@ -39,13 +39,21 @@ function submitNewProject(event) {
     const expectedDate = document.querySelector('#projectExpectedDate').value;
     const description = document.querySelector('#projectDescription').value;
     const functionList = document.querySelector('#projectFunctionList').value.split(',').map(func => func.trim());
-    const project = new Project({name, languages, gitHubLink, description, expectedDate, functionList});
-    addProject(event, project);
-    console.log(project);
+    const project = new Project({
+        name: name,
+        languages: languages,
+        gitHubLink: gitHubLink,
+        description: description,
+        expectedDate: expectedDate,
+        functionList: functionList
+    });
+    addProject({event, project});
+    projectList.add(project);
+    projectCont++;
 }
 // Add a new project card to the main section
-function addProject(event, project) {
-    event.preventDefault();
+function addProject({event, project}) {
+    if (event) event.preventDefault();
     if (document.querySelector('#defaultText')) {
         document.querySelector('#defaultText').remove();
     }
@@ -75,9 +83,9 @@ function addProject(event, project) {
     card.addEventListener('click', () => {
         window.location.href = `projectDetails.html?id=${project.id}`;
     });
-
     document.querySelector('main').appendChild(card);
-    closeForm(event);
+    adictedProject++;
+    if (event) closeForm(event);
 }
 // Close the form and reset its fields
 function closeForm(event) {
@@ -87,6 +95,11 @@ function closeForm(event) {
     const shadow = document.querySelector('.shadow');
     shadow.style.display = 'none';
     form.reset();
+}
+
+let adictedProject = 0;
+while (adictedProject<projectCont){
+    addProject({event: null, project: projectList[adictedProject]});
 }
 
 const addProjectBtn = document.querySelector('#addProjectBtn');

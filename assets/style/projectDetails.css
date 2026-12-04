@@ -60,9 +60,26 @@ nav button.active {
     border-top: none;
 }
 
-.info h2{
-    font-size: 2em;
+.infoHeader{
+    width: 100%;
+    background-color: transparent;
+    height: 50px;
+    color: #1e293b; 
+}
+
+.projectName{
+    font-size: 1.2em;
     margin-bottom: 5px;
+}
+
+.editBtn{
+    width: 45px;
+    height: 45px;
+    border: none;
+    background-color: #2563eb;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
 }
 
 .info p{

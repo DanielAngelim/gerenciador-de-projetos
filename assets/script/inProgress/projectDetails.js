@@ -11,7 +11,7 @@ function sectionToggle(secao){
     functionsBtn.classList.toggle('active', !emInfo);
 }
 
-function addInfo(project){
+function addInfo(project, addFunctionsToo=true){
     const projectName = document.querySelector('#projectName');
     const languages = document.querySelector('#projectLanguages');
     const link = document.querySelector('#projectGitHubLink');
@@ -24,7 +24,8 @@ function addInfo(project){
     link.setAttribute('href',project.gitHubLink);
     date.innerText = project.expectedDate;
     description.innerText = project.description;
-    addFunctions(project, project.functionList);
+
+    if (addFunctionsToo) addFunctions(project, project.functionList);
 }
 
 function addFunctions(project, functions){
@@ -41,11 +42,9 @@ function addFunctions(project, functions){
         input.addEventListener('change', () => {
             if (input.checked){
                 project.markFunctionAsCompleted(func);
-                console.log(project);
             }
             else {
                 project.markFunctionAsPendent(func);
-                console.log(project);
             }
         })
 
@@ -60,15 +59,9 @@ function addFunctions(project, functions){
     });
 }
 
-const functions = ['Login', 'Cadastro','Outros'];
-const project = new Project({
-    name: 'Projeto1',
-    languages: 'Python, JavaScript',
-    gitHubLink: 'https://google.com',
-    description: 'shirfiorengvb',
-    expectedDate: '6 meses',
-    functionList: functions,
-});
+const id = new URLSearchParams(location.search).get("id");
+const project = projectList.find(p => String(p.id) === id);
+
 addInfo(project);
 
 const infoBtn = document.querySelector("#infoBtn");

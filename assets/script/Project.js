@@ -1,5 +1,5 @@
 class Project {
-    constructor({id=null, name, languages, gitHubLink, description, expectedDate, functionList}) {
+    constructor({id=projectCont, name, languages, gitHubLink, description, expectedDate, functionList}) {
         this.id = id;
         this.name = name;
         this.languages = languages;
@@ -43,3 +43,42 @@ class Project {
         return Math.floor(timeDiff / (1000 * 60 * 60 * 24));
     }
 }
+
+const projectList = [];
+let projectCont = 3;
+
+const project1 = new Project({
+    id: 1,
+    name: 'Projeto 1',
+    languages: 'Python, JavaScript',
+    gitHubLink: 'https://google.com',
+    description: 'Projeto teste',
+    expectedDate: '6 meses',
+    functionList: ['Função 1', 'Função 2', 'Função 3']
+})
+
+projectList.push(project1);
+
+const project2 = new Project({
+    id: 2,
+    name: 'Projeto 2',
+    languages: 'Python, JavaScript',
+    gitHubLink: 'https://google.com',
+    description: 'Projeto teste',
+    expectedDate: '6 meses',
+    functionList: ['Função 1', 'Função 2', 'Função 3']
+})
+
+projectList.push(project2);
+
+const project3 = new Project({
+    id: 3,
+    name: 'Projeto 3',
+    languages: 'Python, JavaScript',
+    gitHubLink: 'https://google.com',
+    description: 'Projeto teste',
+    expectedDate: '6 meses',
+    functionList: ['Função 1', 'Função 2', 'Função 3']
+})
+
+projectList.push(project3);

@@ -42,6 +42,20 @@ class Project {
         const timeDiff = today - this.startDate;
         return Math.floor(timeDiff / (1000 * 60 * 60 * 24));
     }
+
+    addFunctions(functions){
+        functions.forEach(func => {
+            if(!this.functionList.includes(func)){
+                this.functionList.push(func);
+            }
+        });
+    }
+
+    deleteFunction(func){
+        if(this.functionList.includes(func)){
+            this.functionList = this.functionList.filter((item) => item != func);
+        }
+    }
 }
 
 const projectList = [];

@@ -26,12 +26,17 @@ function uploadInfo(project) {
     const link = document.querySelector('#projectGitHubLinkInput');
     const date = document.querySelector('#projectExpectedDateInput');
     const description = document.querySelector('#projectDescriptionInput');
+    const functions = document.querySelector('#projectFunctionListInput');
 
     projectName.value = project.name;
     languages.value = project.languages;
     link.value = project.gitHubLink;
     date.value = project.expectedDate;
     description.value = project.description;
+    const functionList = project.functionList
+    for(let i=0; i<functionList.length;i++){
+        functions.value += functionList[i] + ', ';
+    }
 }
 
 function closeEditForm(event) {
@@ -40,6 +45,7 @@ function closeEditForm(event) {
     const shadow = document.querySelector('.shadow ');
     editForm.style.display = 'none';
     shadow.style.display = 'none';
+    editForm.reset();
 }
 
 function saveInfo(event) {
@@ -49,14 +55,16 @@ function saveInfo(event) {
     const link = document.querySelector('#projectGitHubLinkInput').value;
     const date = document.querySelector('#projectExpectedDateInput').value;
     const description = document.querySelector('#projectDescriptionInput').value;
+    const functionList = document.querySelector('#projectFunctionListInput').value.split(',').map(func => func.trim());
 
     project.name = projectName;
     project.languages = languages;
     project.gitHubLink = link;
     project.expectedDate = date;
     project.description = description;
+    project.addFunctions(functionList);
     closeEditForm(event);
-    addInfo(project, false);
+    addInfo(project);
 }
 
 const editBtn = document.querySelector('.editBtn');

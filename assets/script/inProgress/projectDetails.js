@@ -30,10 +30,12 @@ function addInfo(project, addFunctionsToo=true){
 
 function addFunctions(project, functions){
     const lista = document.querySelector('ul');
+    lista.innerHTML = '';
     let cont = 1;
-    functions.forEach(func => {
+    functions.forEach(funcName => {
         const funcao = document.createElement('li');
         funcao.id = 'funcao'+cont;
+        funcao.classList.add("linhaFuncao");
 
         const input = document.createElement('input');
         input.type = 'checkbox';
@@ -41,22 +43,32 @@ function addFunctions(project, functions){
         input.id = 'check'+cont;
         input.addEventListener('change', () => {
             if (input.checked){
-                project.markFunctionAsCompleted(func);
+                project.markFunctionAsCompleted(funcName);
             }
             else {
-                project.markFunctionAsPendent(func);
+                project.markFunctionAsPendent(funcName);
             }
         })
 
+        const deleteBtn = document.createElement('button');
+        deleteBtn.addEventListener('click', () => deleteFuncion(funcName, funcao));
+        deleteBtn.innerHTML = '<i class="fa fa-trash" aria-hidden="true" id="trashIcon"></i>';
+
         const functionName = document.createElement('label');
         functionName.setAttribute('for', ('check'+cont));
-        functionName.innerText = " "+ func;
+        functionName.innerText = " "+ funcName;
 
         funcao.appendChild(input);
         funcao.appendChild(functionName);
+        funcao.appendChild(deleteBtn)
         lista.appendChild(funcao);
         cont++;
     });
+}
+
+function deleteFuncion(projectFunction, functionCard){
+    project.deleteFunction(projectFunction);
+    functionCard.remove();
 }
 
 const id = new URLSearchParams(location.search).get("id");

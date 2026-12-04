@@ -83,7 +83,7 @@ function addProject({event, project}) {
     card.addEventListener('click', () => {
         window.location.href = `projectDetails.html?id=${project.id}`;
     });
-    document.querySelector('main').appendChild(card);
+    document.querySelector('.projectsContainer').appendChild(card);
     adictedProject++;
     if (event) closeForm(event);
 }

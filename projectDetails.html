@@ -16,57 +16,60 @@
         <button class='signInBtn'>Sign In</button>
     </header>
     <main>
-        <nav>
-            <button class='infoBtn active' id="infoBtn">Info</button>
-            <button class='functionsBtn' id="functionsBtn">Functions</button>
-        </nav>
-        <div class='info' id="info">
-            <header class="infoHeader">
-                <h2 id='projectName' class="projectName"></h2>
-                <button class="editBtn">
-                    <i class="fas fa-pencil-alt"></i>
-                </button>
+        <section class="detailsContainer">
+            <nav>
+                <button class='infoBtn active' id="infoBtn">Info</button>
+                <button class='functionsBtn' id="functionsBtn">Functions</button>
+            </nav>
+            <div class='info' id="info">
+                <header class="infoHeader">
+                    <h2 id='projectName' class="projectName"></h2>
+                    <button class="editBtn">
+                        <i class="fas fa-pencil-alt"></i>
+                    </button>
+                </header>
+                <p><strong>Linguagens utilizadas:</strong> <span id='projectLanguages'></span></p>
+                <p><strong>Link para GitHub:</strong> <a href='#' id='projectGitHubLink' target='_blank'></a></p>
+                <p><strong>Prazo estimado:</strong> <span id='projectExpectedDate'></span></p>
+                <p><strong>Descrição do projeto:</strong></p>
+                <p id='projectDescription'></p>
+            </div>
+            <div class='functions hidden' id="functions">
+                <header class="infoHeader">
+                    <h2>Funções do projeto: </h2>
+                    <p></p>
+                </header>
+                <ul id='projectFunctionList'></ul>
+            </div>
+        </section>
+        
+        <form action="" class="editProjectForm">
+            <header class="editProjectHeader">
+                <h3>Editar Projeto</h3>
+                <button class="closeBtn">&times;</button>
             </header>
-            <p><strong>Linguagens utilizadas:</strong> <span id='projectLanguages'></span></p>
-            <p><strong>Link para GitHub:</strong> <a href='#' id='projectGitHubLink' target='_blank'></a></p>
-            <p><strong>Prazo estimado:</strong> <span id='projectExpectedDate'></span></p>
-            <p><strong>Descrição do projeto:</strong></p>
-            <p id='projectDescription'></p>
-        </div>
-        <div class='functions hidden' id="functions">
-            <header class="infoHeader">
-                <h2>Funções do projeto: </h2>
-                <p></p>
-            </header>
-            <ul id='projectFunctionList'></ul>
-        </div>
+            <nav>
+                <button type="button" class="infoBtn active" id="editInfoBtn">Info</button>
+                <button type="button" class="functionsBtn" id="editFunctionsBtn">Functions</button>
+            </nav>
+            <div class="info active" id="editInfo">
+                <input type="text" name="name" placeholder="Nome do Projeto" id="projectNameInput">
+                <input type="text" name="language" placeholder="Linguagens utilizadas" id="projectLanguagesInput">
+                <input type="text" name="link" placeholder="link para github" id="projectGitHubLinkInput">
+                <input type="text" name="prazo" placeholder="Prazo estimado" id="projectExpectedDateInput">
+                <textarea name="description" id="projectDescriptionInput" cols="30" rows="10"
+                    placeholder="Descrição do projeto"></textarea>
+            </div>
+            <div class="functions hidden" id="editFunctions">
+                <textarea name="functions" name="functionList" id="projectFunctionListInput" cols="30" rows="10"
+                    placeholder="Funções do projeto"></textarea>
+            </div>
+            <button type="submit" class="submitBtn" id="saveBtn">&#10004; Salvar</button>
+            <button type="submit" class="submitBtn completeProjectBtn" id="completeProjectBtn" disabled="true">Concluir Projeto</button>
+        </form>
+        <div class="shadow"></div>
     </main>
 
-    <form action="" class="editProjectForm">
-        <header class="editProjectHeader">
-            <h3>Editar Projeto</h3>
-            <button class="closeBtn">&times;</button>
-        </header>
-        <nav>
-            <button type="button" class="infoBtn active" id="editInfoBtn">Info</button>
-            <button type="button" class="functionsBtn" id="editFunctionsBtn">Functions</button>
-        </nav>
-        <div class="info active" id="editInfo">
-            <input type="text" name="name" placeholder="Nome do Projeto" id="projectNameInput">
-            <input type="text" name="language" placeholder="Linguagens utilizadas" id="projectLanguagesInput">
-            <input type="text" name="link" placeholder="link para github" id="projectGitHubLinkInput">
-            <input type="text" name="prazo" placeholder="Prazo estimado" id="projectExpectedDateInput">
-            <textarea name="description" id="projectDescriptionInput" cols="30" rows="10"
-                placeholder="Descrição do projeto"></textarea>
-        </div>
-        <div class="functions hidden" id="editFunctions">
-            <textarea name="functions" name="functionList" id="projectFunctionList" cols="30" rows="10"
-                placeholder="Funções do projeto"></textarea>
-        </div>
-        <button type="submit" class="submitBtn" id="saveBtn">&#10004; Salvar</button>
-        <button type="submit" class="submitBtn completeProjectBtn" id="completeProjectBtn" disabled="true">Concluir Projeto</button>
-    </form>
-    <div class="shadow"></div>
     <script src="assets/script/Project.js"></script>
     <script src="assets/script/inProgress/projectDetails.js"></script>
     <script src="assets/script/inProgress/editProject.js"></script>

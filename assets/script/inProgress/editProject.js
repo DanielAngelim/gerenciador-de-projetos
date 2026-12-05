@@ -34,13 +34,13 @@ function uploadInfo(project) {
     date.value = project.expectedDate;
     description.value = project.description;
     const functionList = project.functionList
-    for(let i=0; i<functionList.length;i++){
+    for (let i = 0; i < functionList.length; i++) {
         functions.value += functionList[i] + ', ';
     }
 }
 
 function closeEditForm(event) {
-    event.preventDefault();
+    if (event) event.preventDefault();
     const editForm = document.querySelector('.editProjectForm');
     const shadow = document.querySelector('.shadow ');
     editForm.style.display = 'none';
@@ -67,14 +67,42 @@ function saveInfo(event) {
     addInfo(project);
 }
 
+function completeProject() {
+    project.completeProject();
+    closeModal();
+    closeEditForm(null);
+}
+
+function alertCompleteProject(event) {
+    event.preventDefault();
+    const modal = document.querySelector('#modalCompleteProject');
+    const confirmBtn = document.querySelector('#confirmBtn');
+    const cancelBtn = document.querySelector('#cancelBtn');
+    const shadow = document.querySelector('.shadow');
+
+    modal.style.display = 'flex';
+    shadow.style.zIndex = 15;
+    confirmBtn.addEventListener('click', completeProject);
+    cancelBtn.addEventListener('click', closeModal);
+}
+
+function closeModal() {
+    const modal = document.querySelector('#modalCompleteProject');
+    const shadow = document.querySelector('.shadow');
+    modal.style.display = 'none';
+    shadow.style.zIndex = 5;
+}
+
 const editBtn = document.querySelector('.editBtn');
 const editInfoBtn = document.querySelector("#editInfoBtn");
 const editFunctionsBtn = document.querySelector("#editFunctionsBtn");
 const closeBtn = document.querySelector('.closeBtn');
 const saveBtn = document.querySelector('#saveBtn');
+const completeBtn = document.querySelector('#completeProjectBtn');
 
 editBtn.addEventListener('click', openEditSection);
 editInfoBtn.addEventListener('click', () => editSectionToggle('info'));
 editFunctionsBtn.addEventListener('click', () => editSectionToggle('functions'));
 closeBtn.addEventListener('click', (e) => closeEditForm(e));
 saveBtn.addEventListener('click', (e) => saveInfo(e));
+completeBtn.addEventListener('click', (e) => alertCompleteProject(e));

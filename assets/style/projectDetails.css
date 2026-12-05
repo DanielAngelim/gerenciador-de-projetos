@@ -11,7 +11,7 @@
     left: 50%;
     transform: translate(-50%, -50%);
     width: 800px;
-    height: 50vh;
+    height: fit-content;
     justify-content: start;
     align-items: start;
     padding: 28px;
@@ -112,4 +112,49 @@ nav button.active {
     position: fixed;
     right: 50px;
     cursor: pointer;
+}
+
+.confirmModal{
+    width: 350px;
+    height: 200px;
+    z-index: 20;
+    background-color: #ffffff;
+    padding: 28px;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    color: #1e293b;
+}
+
+.btnContainer{
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    height: 30px;
+}
+
+.modalBtn{
+    width: 35%;
+    height: 100%;
+    border: none;
+    border-radius: 5px;
+    color: #e2e8f0;
+    cursor: pointer;
+}
+
+.confirm{
+    background-color: green;
+}
+
+.cancel{
+    background-color: red;
 }

@@ -56,6 +56,10 @@ class Project {
             this.functionList = this.functionList.filter((item) => item != func);
         }
     }
+
+    completeProject(){
+        this.status = 'Completed';
+    }
 }
 
 const projectList = [];

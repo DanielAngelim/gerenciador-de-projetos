@@ -65,9 +65,17 @@
                     placeholder="Funções do projeto"></textarea>
             </div>
             <button type="submit" class="submitBtn" id="saveBtn">&#10004; Salvar</button>
-            <button type="submit" class="submitBtn completeProjectBtn" id="completeProjectBtn" disabled="true">Concluir Projeto</button>
+            <button type="submit" class="submitBtn completeProjectBtn" id="completeProjectBtn">Concluir Projeto</button>
         </form>
         <div class="shadow"></div>
+
+        <section class="confirmModal" id="modalCompleteProject">
+            <h3 class="modalMessage">Tem certeza que quer marcar esse projeto como concluido?</h3>
+            <div class="btnContainer">
+                <button class="modalBtn confirm" id="confirmBtn">Confirm</button>
+                <button class="modalBtn cancel" id="cancelBtn">Cancel</button>
+            </div>
+        </section>
     </main>
 
     <script src="assets/script/Project.js"></script>

@@ -34,9 +34,10 @@ function uploadInfo(project) {
     date.value = project.expectedDate;
     description.value = project.description;
     const functionList = project.functionList
-    for (let i = 0; i < functionList.length; i++) {
+    for (let i = 0; i < (functionList.length-1); i++) {
         functions.value += functionList[i] + ', ';
     }
+    functions.value += functionList[functionList.length-1];
 }
 
 function closeEditForm(event) {
@@ -71,6 +72,7 @@ function completeProject() {
     project.completeProject();
     closeModal();
     closeEditForm(null);
+    console.log(project);
 }
 
 function alertCompleteProject(event) {
@@ -92,6 +94,8 @@ function closeModal() {
     modal.style.display = 'none';
     shadow.style.zIndex = 5;
 }
+
+console.log(project);
 
 const editBtn = document.querySelector('.editBtn');
 const editInfoBtn = document.querySelector("#editInfoBtn");

@@ -11,7 +11,7 @@
     left: 50%;
     transform: translate(-50%, -50%);
     width: 800px;
-    height: fit-content;
+    height: 450px;
     justify-content: start;
     align-items: start;
     padding: 28px;
@@ -65,7 +65,8 @@ nav button.active {
     width: 100%;
     background-color: transparent;
     height: 50px;
-    color: #1e293b; 
+    color: #1e293b;
+    margin-bottom: 15px;
 }
 
 .projectName{

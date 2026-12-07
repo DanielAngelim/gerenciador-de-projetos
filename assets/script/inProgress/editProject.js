@@ -72,7 +72,6 @@ function completeProject() {
     project.completeProject();
     closeModal();
     closeEditForm(null);
-    console.log(project);
 }
 
 function alertCompleteProject(event) {
@@ -94,8 +93,6 @@ function closeModal() {
     modal.style.display = 'none';
     shadow.style.zIndex = 5;
 }
-
-console.log(project);
 
 const editBtn = document.querySelector('.editBtn');
 const editInfoBtn = document.querySelector("#editInfoBtn");

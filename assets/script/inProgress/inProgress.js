@@ -47,12 +47,12 @@ function submitNewProject(event) {
         expectedDate: expectedDate,
         functionList: functionList
     });
-    addProject({event, project});
+    addProjectInProgress({event, project});
     projectList.add(project);
     projectCont++;
 }
 // Add a new project card to the main section
-function addProject({event, project}) {
+function addProjectInProgress({event, project}) {
     if (event) event.preventDefault();
     if (document.querySelector('#defaultText')) {
         document.querySelector('#defaultText').remove();
@@ -81,10 +81,9 @@ function addProject({event, project}) {
     percentage.textContent = `${project.calculateProgress().toFixed(1)}%`;
     percentageDiv.appendChild(percentage);
     card.addEventListener('click', () => {
-        window.location.href = `projectDetails.html?id=${project.id}`;
+        window.location.href = `projectInProgressDetails.html?id=${project.id}`;
     });
     document.querySelector('.projectsContainer').appendChild(card);
-    adictedProject++;
     if (event) closeForm(event);
 }
 // Close the form and reset its fields
@@ -99,7 +98,11 @@ function closeForm(event) {
 
 let adictedProject = 0;
 while (adictedProject<projectCont){
-    addProject({event: null, project: projectList[adictedProject]});
+    project = projectList[adictedProject];
+    if (project.status == 'In Progress'){
+        addProjectInProgress({event: null, project: project});
+    }
+    adictedProject++;
 }
 
 const addProjectBtn = document.querySelector('#addProjectBtn');

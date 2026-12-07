@@ -86,7 +86,7 @@ const project2 = new Project({
     expectedDate: '6 meses',
     functionList: ['Função 1', 'Função 2', 'Função 3']
 })
-
+project1.completeProject()
 projectList.push(project2);
 
 const project3 = new Project({

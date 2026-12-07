@@ -2,6 +2,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 body {
@@ -11,7 +12,7 @@ body {
     flex-direction: column;
     align-items: center;
     gap: 20px;
-    background-color: #121212;
+    background-color: #2C3E50;
     padding: 0 50px;
 }
 
@@ -20,19 +21,32 @@ header {
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    height: 15vh;
-    font-size: 30px;
+    height: 20vh;
+    font-size: 2.5em;
     color: white;
-    background-color: #121212;
+    background-color: #2C3E50;
     border-bottom: 2px solid white;
 }
 
-main {
+main{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.optionsContainer {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 50px;
     width: 80vw;
     height: 50vh;
+    top: 300px;
+    align-content: start;
 }
 
+a {
+    color: white;
+    text-decoration: none;
+}

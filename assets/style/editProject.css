@@ -1,0 +1,162 @@
+.editProjectForm {
+  --bg: #ffffff;
+  --border: #e2e8f0;
+  --text: #1e293b;
+  --muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 28px;
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  color: var(--text);
+  z-index: 10;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.editProjectHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  background-color: transparent;
+  border: none;
+  color: var(--text);
+  height:auto;
+}
+
+.closeBtn {
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.editProjectForm h3 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.editProjectForm nav {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: #f1f5f9;
+  border-radius: 10px;
+}
+
+.editProjectForm nav button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.editProjectForm nav button:hover {
+  color: var(--text);
+}
+
+.editProjectForm nav button.active {
+  background: var(--bg);
+  color: var(--accent);
+}
+
+.editProjectForm .info,
+.editProjectForm .functions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.editProjectForm .hidden {
+  display: none;
+}
+
+.editProjectForm input,
+.editProjectForm textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #f8fafc;
+  color: var(--text);
+  font: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.editProjectForm input::placeholder,
+.editProjectForm textarea::placeholder {
+  color: #94a3b8;
+}
+
+.editProjectForm input:focus,
+.editProjectForm textarea:focus {
+  outline: none;
+  background: var(--bg);
+  border-color: var(--accent);
+}
+
+.editProjectForm textarea {
+  height: 120px;
+  resize: vertical;
+}
+
+.editProjectForm .submitBtn {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.editProjectForm .submitBtn:hover {
+  background: var(--accent-hover);
+}
+
+.editProjectForm .submitBtn:active {
+  transform: scale(0.98);
+}
+
+.shadow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 5;
+  display: none;
+}
+
+#completeProjectBtn{
+    background-color: green;
+}
+
+#completeProjectBtn:disabled{
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+

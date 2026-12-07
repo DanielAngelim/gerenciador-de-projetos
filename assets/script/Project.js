@@ -1,5 +1,6 @@
 class Project {
-    constructor(name, languages, gitHubLink, description, expectedDate, functionList) {
+    constructor({id=projectCont, name, languages, gitHubLink, description, expectedDate, functionList}) {
+        this.id = id;
         this.name = name;
         this.languages = languages;
         this.gitHubLink = gitHubLink;
@@ -17,8 +18,9 @@ class Project {
         }
     }
 
-    markFunctionAsPendent(func){
+    markFunctionAsPendent(func) {
         if (this.completedFunctions.includes(func)){
+            this.functionList.push(func);
             this.completedFunctions.pop(func);
         }
     }
@@ -28,13 +30,73 @@ class Project {
         return (this.completedFunctions.length / this.functionList.length) * 100;
     }
 
+    calculateDaysRemaining() {
+        const expected = new Date(this.expectedDate);
+        const today = new Date();
+        const timeDiff = expected - today;
+        return Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+    }
+
     calculateDaysElapsed() {
         const today = new Date();
         const timeDiff = today - this.startDate;
         return Math.floor(timeDiff / (1000 * 60 * 60 * 24));
     }
 
-    completeProject() {
+    addFunctions(functions){
+        functions.forEach(func => {
+            if(!this.functionList.includes(func)){
+                this.functionList.push(func);
+            }
+        });
+    }
+
+    deleteFunction(func){
+        if(this.functionList.includes(func)){
+            this.functionList = this.functionList.filter((item) => item != func);
+        }
+    }
+
+    completeProject(){
         this.status = 'Completed';
     }
 }
+
+const projectList = [];
+let projectCont = 3;
+
+const project1 = new Project({
+    id: 1,
+    name: 'Projeto 1',
+    languages: 'Python, JavaScript',
+    gitHubLink: 'https://google.com',
+    description: 'Projeto teste',
+    expectedDate: '6 meses',
+    functionList: ['Função 1', 'Função 2', 'Função 3']
+})
+
+projectList.push(project1);
+
+const project2 = new Project({
+    id: 2,
+    name: 'Projeto 2',
+    languages: 'Python, JavaScript',
+    gitHubLink: 'https://google.com',
+    description: 'Projeto teste',
+    expectedDate: '6 meses',
+    functionList: ['Função 1', 'Função 2', 'Função 3']
+})
+
+projectList.push(project2);
+
+const project3 = new Project({
+    id: 3,
+    name: 'Projeto 3',
+    languages: 'Python, JavaScript',
+    gitHubLink: 'https://google.com',
+    description: 'Projeto teste',
+    expectedDate: '6 meses',
+    functionList: ['Função 1', 'Função 2', 'Função 3']
+})
+
+projectList.push(project3);

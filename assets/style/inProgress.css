@@ -1,0 +1,218 @@
+.projectsContainer {
+  flex-direction: column;
+  gap: 0;
+  height: calc(100% + 100px);
+}
+
+#defaultText{
+  font-size: 1.5em;
+  color: rgba(207, 207, 207, 0.541);
+}
+
+.addProjectBtn {
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 400px;
+  height: 50px;
+  border-radius: 10px;
+  font-size: 1.5em;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.addProjectBtn:hover {
+  background-color: #0056b3;
+}
+
+.projectCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 600px;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  color: #333;
+  cursor: pointer;
+}
+
+.description {
+  font-size: 1.2em;
+  color: #333;
+}
+
+.percentageDiv {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center; 
+  align-items: center;
+
+  p{
+    font-size: 2em;
+  }
+}
+
+.addProjectForm {
+  --bg: #ffffff;
+  --border: #e2e8f0;
+  --text: #1e293b;
+  --muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 28px;
+  display: none;
+  flex-direction: column;
+  gap: 20px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  color: var(--text);
+  z-index: 1000;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.newProjectHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  background-color: transparent;
+  border: none;
+  color: var(--text);
+  height:auto;
+}
+
+.closeBtn {
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.addProjectForm h3 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.addProjectForm nav {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: #f1f5f9;
+  border-radius: 10px;
+}
+
+.addProjectForm nav button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.addProjectForm nav button:hover {
+  color: var(--text);
+}
+
+.addProjectForm nav button.active {
+  background: var(--bg);
+  color: var(--accent);
+}
+
+.addProjectForm .info,
+.addProjectForm .functions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.addProjectForm .hidden {
+  display: none;
+}
+
+.addProjectForm input,
+.addProjectForm textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #f8fafc;
+  color: var(--text);
+  font: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.addProjectForm input::placeholder,
+.addProjectForm textarea::placeholder {
+  color: #94a3b8;
+}
+
+.addProjectForm input:focus,
+.addProjectForm textarea:focus {
+  outline: none;
+  background: var(--bg);
+  border-color: var(--accent);
+}
+
+.addProjectForm textarea {
+  height: 120px;
+  resize: vertical;
+}
+
+.addProjectForm .submitBtn {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.addProjectForm .submitBtn:hover {
+  background: var(--accent-hover);
+}
+
+.addProjectForm .submitBtn:active {
+  transform: scale(0.98);
+}
+
+.shadow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  display: none;
+}

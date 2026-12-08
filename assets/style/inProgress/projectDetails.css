@@ -51,6 +51,7 @@ nav button.active {
 .info, .functions{
     width: 100%;
     height: 90%;
+    max-height: 400px;
     display: flex;
     flex-direction: column;
     gap: 5px;
@@ -59,6 +60,7 @@ nav button.active {
     border-radius: 0 0 16px 16px;
     border: 1px solid #e2e8f0;
     border-top: none;
+    overflow-y: scroll;
 }
 
 .infoHeader{
@@ -67,6 +69,7 @@ nav button.active {
     height: 50px;
     color: #1e293b;
     margin-bottom: 15px;
+    font-size: 1.5em;
 }
 
 .projectName{
@@ -105,13 +108,35 @@ nav button.active {
     font-size: 1.2em;
 }
 
+li:nth-child(odd){
+    background-color: rgb(41, 76, 90);
+    color: white;
+
+    button{
+        color: #f1f5f9;
+    }
+}
+
+li:nth-child(even){
+    background-color: #f1f5f9;
+}
+
 .hidden {
     display: none;
 }
 
-#trashIcon{
-    position: fixed;
-    right: 50px;
+.linhaFuncao{
+    /* background-color: rgb(142, 221, 142); */
+    display: flex;
+    gap: 5px;
+    padding: 5px;
+    align-items: center;
+}
+
+.linhaFuncao button{
+    border: none;
+    background-color: transparent;
+    margin-left: auto;
     cursor: pointer;
 }
 
